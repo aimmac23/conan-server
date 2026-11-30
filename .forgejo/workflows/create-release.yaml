@@ -23,11 +23,11 @@ jobs:
         password: ${{ secrets.REGISTRY_SECRET }}
     steps:
     - uses: actions/forgejo-release@v2.13.4
-        with:
-          direction: upload
-          prerelease: true
-          url: https://git.aimmac23.com
-          repo: aim/conan-server
-          token: ${{ secrets.TRIGGER_TOKEN }}
-          tag: ${{ inputs.release_tag_name }}
-          release-notes: "Automatically Generated"
+      with:
+        direction: upload
+        prerelease: true
+        url: https://git.aimmac23.com
+        repo: aim/conan-server
+        token: ${{ secrets.TRIGGER_TOKEN }}
+        tag: ${{ inputs.release_tag_name }}
+        release-notes: "Automatically Generated"
