@@ -6,12 +6,14 @@ on:
       release_tag_name:
         description: 'Release git branch name'
         required: true
+        type: string
 
   workflow_dispatch:
     inputs:
       release_tag_name:
         description: 'Release git branch name'
         required: true
+        type: string
 
 jobs:
   build:
