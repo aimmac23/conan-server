@@ -2,9 +2,13 @@
 
 set -e
 
+CONAN_VERSION="${1:-2.34.0}"
+
+echo "Downloading conan version $CONAN_VERSION"
+
 git clone https://github.com/conan-io/conan.git
 cd conan
-git checkout 2.34.0
+git checkout $CONAN_VERSION
 
 python3 -m venv venv
 . venv/bin/activate
