@@ -21,8 +21,8 @@ jobs:
       - run: podman run --rm -v .:/data -w /data docker.io/alpine/helm:4.3.2 package /data/charts/conan-server
       - run: mkdir bucket
       - run: cp conan-server*.tgz ./bucket
-      - run: podman run --rm -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  --recursive s3://aimmac23-helm-charts/conan-server/index.yaml
-      - run: podman run --rm -v .:/data -w /data -t docker.io/alpine/helm:4.3.2 repo index --merge "conan-server*.tgz" .
-      - run: podman run --rm -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  "bucket/*.tgz" s3://aimmac23-helm-charts/conan-server/
-      - run: podman run --rm -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  bucket/index.yaml s3://aimmac23-helm-charts/conan-server/
+      - run: podman run --rm --net host -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  --recursive s3://aimmac23-helm-charts/conan-server/index.yaml
+      - run: podman run --rm --net host -v .:/data -w /data -t docker.io/alpine/helm:4.3.2 repo index --merge "conan-server*.tgz" .
+      - run: podman run --rm --net host -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  "bucket/*.tgz" s3://aimmac23-helm-charts/conan-server/
+      - run: podman run --rm --net host -v ./bucket:/s3 docker.io/d3fk/s3cmd:latest get --access_key=$AWS_ACCESS_KEY_ID --secret_key=$AWS_SECRET_ACCESS_KEY  bucket/index.yaml s3://aimmac23-helm-charts/conan-server/
 
