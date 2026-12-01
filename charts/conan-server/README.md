@@ -1,5 +1,7 @@
 # Conan Server Helm Chart
 
+**NOTE**: The Helm Chart repository has moved to S3 - if still using Github page URL please migrate to https://aimmac23-helm-charts.s3.eu-west-2.amazonaws.com/conan-server/
+
 ## Prerequisites
 
  - Kubernetes
