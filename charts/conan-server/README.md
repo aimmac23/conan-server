@@ -1,6 +1,6 @@
 # Conan Server Helm Chart
 
-**NOTE**: The Helm Chart repository has moved to S3 - if still using Github page URL please migrate to https://aimmac23-helm-charts.s3.eu-west-2.amazonaws.com/conan-server/
+**NOTE**: The Helm Chart repository has moved to S3 - if still using the Github page URL please migrate to https://aimmac23-helm-charts.s3.eu-west-2.amazonaws.com/conan-server/
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@
 
 Add the Helm repo:
 
-    helm repo add conan https://aimmac23.github.io/conan-server/
+    helm repo add conan https://aimmac23-helm-charts.s3.eu-west-2.amazonaws.com/conan-server/
     helm repo update
 
 Confgure the helm chart overrides.yaml file:
